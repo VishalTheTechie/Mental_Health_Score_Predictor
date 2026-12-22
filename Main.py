@@ -65,10 +65,9 @@ TOP_COUNTRIES = {
     "Germany", "Mexico", "Turkey", "France",
 }
 
-
 @app.get("/")
-def root():
-    return {"message": "Mental Health Signal API is running"}
+def home():
+    return FileResponse(BASE_DIR / "index.html")
 
 
 @app.get("/health")
