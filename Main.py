@@ -70,11 +70,6 @@ def home():
     return FileResponse(BASE_DIR / "index.html")
 
 
-@app.get("/health")
-def health_check():
-    return {"status": "ok", "model_loaded": True}
-
-
 @app.post("/predict", response_model=PredictionResponse)
 def predict(data: StudentData):
     country = data.Country.strip()
