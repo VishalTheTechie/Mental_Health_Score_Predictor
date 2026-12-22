@@ -65,6 +65,7 @@ TOP_COUNTRIES = {
     "Germany", "Mexico", "Turkey", "France",
 }
 
+
 @app.get("/")
 def home():
     return FileResponse(BASE_DIR / "index.html")
