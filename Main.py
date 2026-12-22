@@ -3,11 +3,12 @@ from typing import Literal
 
 import joblib
 import pandas as pd
+from fastapi.responses import FileResponse
 from fastapi import FastAPI
 from fastapi.responses import FileResponse
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
-
+from fastapi.staticfiles import StaticFiles
 
 # Load the model relative to this file, so the app works regardless of
 # the terminal's current working directory.
@@ -27,6 +28,12 @@ app = FastAPI(
     description="Predicts a mental-health score from student lifestyle inputs.",
     version="1.0.0",
 )
+
+app.mount(
+    "/static",
+    StaticFiles(directory=BASE_DIR),
+    name="static"
+ )
 
 # For local development. Restrict allow_origins to your frontend URL in production.
 app.add_middleware(
@@ -70,7 +77,6 @@ TOP_COUNTRIES = {
 @app.get("/")
 def home():
     return FileResponse(BASE_DIR / "index.html")
-
 
 @app.post("/predict", response_model=PredictionResponse)
 def predict(data: StudentData):
